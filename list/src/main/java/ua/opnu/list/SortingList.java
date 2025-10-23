@@ -101,13 +101,10 @@ public class SortingList extends Application {
      * Налаштовуємо кнопки. Тут має бути ваш код
      */
     private HBox setButtons() {
-        // Кнопка JavaFX має клас Button
         final Button sortByNameButton = new Button("Сортувати за ім'ям");
         final Button sortByLastNameButton = new Button("Сортувати за прізвищем");
         final Button sortByMarkButton = new Button("Сортувати за оцінкою");
 
-        // Блок коду нижче дозволяє кнопкам розтягуватися завширшки, щоб зайняти
-        // весь простір HBox, причому кнопки будуть однакового розміру
         HBox.setHgrow(sortByNameButton, Priority.ALWAYS);
         HBox.setHgrow(sortByLastNameButton, Priority.ALWAYS);
         HBox.setHgrow(sortByMarkButton, Priority.ALWAYS);
@@ -115,32 +112,29 @@ public class SortingList extends Application {
         sortByLastNameButton.setMaxWidth(Double.MAX_VALUE);
         sortByMarkButton.setMaxWidth(Double.MAX_VALUE);
 
-        // Обробка натискання кнопки за допомогою об'єкта анонімного класу,
-        // реалізує інтерфейс Comparable
+        final boolean[] orderName = {true};
+        final boolean[] orderLast = {true};
+        final boolean[] orderMark = {true};
 
-        final boolean[] order = {true};
-
-        sortByNameButton.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent event) {
-                students.sort(new NameSorter(order[0]));
-                order[0] = !order[0];
-            }
+        sortByNameButton.setOnAction(e -> {
+            students.sort(new NameSorter(orderName[0]));
+            orderName[0] = !orderName[0];
         });
 
-        // TODO: Обробка натискання на кнопку "Сортувати за прізвищем"
+        sortByLastNameButton.setOnAction(e -> {
+            students.sort(new LastNameSorter(orderLast[0]));
+            orderLast[0] = !orderLast[0];
+        });
 
-        // TODO: Обробка натискання на кнопку "Сортувати за оцінкою"
+        sortByMarkButton.setOnAction(e -> {
+            students.sort(new MarkSorter(orderMark[0]));
+            orderMark[0] = !orderMark[0];
+        });
 
-        // Створюємо горизонтальний ряд
         HBox hb = new HBox();
-        // Відстань між елементами ряду
         hb.setSpacing(5);
-        // Додаємо до ряду елементи. У нашому випадку – кнопки
         hb.getChildren().addAll(sortByNameButton, sortByLastNameButton, sortByMarkButton);
-        // Говоримо, що елементи в ряді мають бути вирівняні по центру
         hb.setAlignment(Pos.CENTER);
-
         return hb;
     }
 
